@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model EquipmentCategory {
+  id        String      @id @default(cuid())
+  name      String
+  equipment Equipment[]
+}
+
+model Team {
+  id        String       @id @default(cuid())
+  name      String
+  members   TeamMember[]
+  equipment Equipment[]
+  requests  MaintenanceRequest[]
+}
+
+model TeamMember {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  avatar    String?
+  teamId    String
+  team      Team     @relation(fields: [teamId], references: [id])
+  assignedEquipment Equipment[]
+  assignedRequests  MaintenanceRequest[]
+}
+
+model Equipment {
+  id            String    @id @default(cuid())
+  name          String
+  serialNumber  String    @unique
+  purchaseDate  DateTime?
+  warrantyEnd   DateTime?
+  location      String?
+  department    String?
+  isActive      Boolean   @default(true)
+  categoryId    String
+  category      EquipmentCategory @relation(fields: [categoryId], references: [id])
+  teamId        String?
+  team          Team?     @relation(fields: [teamId], references: [id])
+  technicianId  String?
+  technician    TeamMember? @relation(fields: [technicianId], references: [id])
+  requests      MaintenanceRequest[]
+  createdAt     DateTime  @default(now())
+}
+
+model MaintenanceRequest {
+  id            String   @id @default(cuid())
+  subject       String
+  description   String?
+  type          String   @default("corrective")
+  stage         String   @default("new")
+  priority      Int      @default(1)
+  scheduledDate DateTime?
+  completedDate DateTime?
+  duration      Float?
+  equipmentId   String
+  equipment     Equipment @relation(fields: [equipmentId], references: [id])
+  teamId        String?
+  team          Team?    @relation(fields: [teamId], references: [id])
+  technicianId  String?
+  technician    TeamMember? @relation(fields: [technicianId], references: [id])
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

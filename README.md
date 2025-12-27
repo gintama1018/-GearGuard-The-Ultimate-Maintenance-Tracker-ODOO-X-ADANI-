@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛡️ GearGuard: The Ultimate Maintenance Tracker
+> **Odoo x Adani Hackathon Submission**
 
-## Getting Started
+![GearGuard Banner](https://img.shields.io/badge/Status-Production%20Ready-success?style=for-the-badge) ![Version](https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge) ![Tech](https://img.shields.io/badge/Built%20With-Next.js_15-black?style=for-the-badge)
 
-First, run the development server:
+**GearGuard** is a next-generation predictive maintenance system designed to streamline the lifecycle of industrial assets. From routine checkups to critical breakdowns, GearGuard provides a seamless, visual interface for teams to manage equipment health.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## 🌟 Key Features
+
+### 1. 📊 Interactive Dashboard
+Instant insights into your facility's health.
+- Real-time KPIs (Total Equipment, Active Requests, Critical Alerts).
+- "Maintenance Over Time" visualization.
+- Recent Activity feed.
+
+### 2. 📋 Kanban Board & Drag-and-Drop Workflow
+A Trello-style board to manage maintenance request lifecycles.
+- **Stages**: New → In Progress → Repaired → Scrap.
+- **Zero-Refresh Updates**: Dragging a card updates the database instantly.
+- **Scrap Logic**: Dragging to "Scrap" automatically decommissions the equipment (Red Badge). Dragging out restores it (Green Badge).
+
+### 3. 🔧 Equipment Lifecycle Management
+- **Smart Button**: One-click filter to see the complete maintenance history of an asset (Odoo-inspired).
+- **Live Status**: Badges (Active/Scrapped) update in real-time.
+- **Detailed Tracking**: Track serial numbers, locations, and warranties.
+
+### 4. 📅 Smart Scheduling & Teams
+- **Calendar Integration**: Click a date to schedule maintenance.
+- **Auto-Assignment**: Form automatically suggests Teams and Technicians.
+- **Localized**: Pre-configured with Indian workforce contexts.
+
+---
+
+## 🏗️ Architecture & Logic
+
+### 🔄 The "Scrap" Cleanup Logic
+The system features an intelligent state management engine that ensures data consistency between Requests and Equipment status.
+
+```mermaid
+graph TD
+    A[Maintenance Request] -->|Drag to 'Scrap'| B(Update Request Stage)
+    B --> C{Is 'Scrap'?}
+    C -->|Yes| D[Deactivate Equipment]
+    C -->|No| E[Activate Equipment]
+    D --> F[UI: Red 'SCRAPPED' Badge]
+    E --> G[UI: Green 'ACTIVE' Badge]
+    F --> H[Dynamic Revalidation]
+    G --> H
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 🧠 The "Smart Button" Flow
+How we link Assets to History without clutter.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```mermaid
+sequenceDiagram
+    participant User
+    participant EquipmentPage
+    participant API
+    participant KanbanBoard
+    User->>EquipmentPage: Click 'Maintenance' Button
+    EquipmentPage->>API: Query Requests (where equipmentId=XYZ)
+    API-->>KanbanBoard: Return Filtered List
+    KanbanBoard-->>User: Show 'Equipment History'
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🛠️ Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+*   **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
+*   **Database**: SQLite (via [Prisma ORM](https://www.prisma.io/))
+*   **Styling**: [TailwindCSS](https://tailwindcss.com/)
+*   **UI Components**: Lucide Icons, Framer Motion (Animations)
+*   **Drag & Drop**: dnd-kit
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🚀 Getting Started
 
-## Deploy on Vercel
+### Prerequisites
+*   Node.js 18+
+*   npm
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Installation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1.  **Clone the repository**
+    ```bash
+    git clone https://github.com/gintama1018/-GearGuard-The-Ultimate-Maintenance-Tracker-ODOO-X-ADANI-.git
+    cd gearguard
+    ```
+
+2.  **Install dependencies**
+    ```bash
+    npm install
+    ```
+
+3.  **Initialize Database**
+    ```bash
+    npx prisma generate
+    npx prisma db push
+    npx prisma db seed
+    ```
+
+4.  **Run Development Server**
+    ```bash
+    npm run dev
+    ```
+
+5.  Open [http://localhost:3000](http://localhost:3000)
+
+---
+
+## 📸 Localized Experience
+The application is fully seeded with realistic data relevant to the Indian industrial context.
+*   **Technicians**: Rajesh Kumar, Priya Sharma, Amit Singh.
+*   **Equipment**: CNC Machines, Industrial Drills, Acer Laptops.
+
+---
+
+## 🛡️ License
+This project is submitted for the Odoo x Adani Hackathon 2024.
